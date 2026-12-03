@@ -1,0 +1,68 @@
+name: "ESP-IDF build with retry"
+description: "Builds an ESP-IDF example via the espressif/esp-idf-ci-action docker image, retrying on transient failures (e.g. component registry network errors)"
+inputs:
+  path:
+    description: "Relative path under $GITHUB_WORKSPACE to place the repository"
+    default: ""
+    required: false
+  esp_idf_version:
+    description: "Version of ESP-IDF docker image to use"
+    default: "latest"
+    required: false
+  esp_idf_docker_image:
+    description: "Docker Repository to obtain the ESP-IDF image from"
+    default: "espressif/idf"
+    required: false
+  extra_docker_args:
+    description: "Additional arguments to pass to the docker run command. Defaults to explicit DNS servers, since the container's default bridge-network resolver intermittently fails to resolve external hosts (e.g. api.components.espressif.com) on GitHub-hosted runners."
+    default: "--dns 8.8.8.8 --dns 1.1.1.1"
+    required: false
+  target:
+    description: "ESP32 variant to build for"
+    default: "esp32"
+    required: false
+  command:
+    description: "Command to run inside the docker container"
+    default: "idf.py build"
+    required: false
+  attempts:
+    description: "Number of build attempts before failing the step"
+    default: "3"
+    required: false
+  delay_seconds:
+    description: "Delay in seconds between retry attempts"
+    default: "15"
+    required: false
+
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      env:
+        ESP_PATH: ${{ inputs.path }}
+        ESP_IDF_VERSION: ${{ inputs.esp_idf_version }}
+        ESP_IDF_DOCKER_IMAGE: ${{ inputs.esp_idf_docker_image }}
+        ESP_EXTRA_DOCKER_ARGS: ${{ inputs.extra_docker_args }}
+        ESP_TARGET: ${{ inputs.target }}
+        ESP_COMMAND: ${{ inputs.command }}
+        ESP_ATTEMPTS: ${{ inputs.attempts }}
+        ESP_DELAY_SECONDS: ${{ inputs.delay_seconds }}
+      run: |
+        IDF_TARGET=$(echo "$ESP_TARGET" | tr '[:upper:]' '[:lower:]' | tr -d '_-')
+        attempt=1
+        until docker run -t \
+          -e IDF_TARGET="${IDF_TARGET}" \
+          -v "${GITHUB_WORKSPACE}:/app/${{ github.repository }}" \
+          -w "/app/${{ github.repository }}/${ESP_PATH}" \
+          ${ESP_EXTRA_DOCKER_ARGS} \
+          "${ESP_IDF_DOCKER_IMAGE}:${ESP_IDF_VERSION}" \
+          /bin/bash -c 'git config --global --add safe.directory "*" && '"${ESP_COMMAND}"
+        do
+          if [ "$attempt" -ge "$ESP_ATTEMPTS" ]; then
+            echo "::error::Build failed after $attempt attempt(s)"
+            exit 1
+          fi
+          echo "Build attempt $attempt failed, retrying in ${ESP_DELAY_SECONDS}s..."
+          attempt=$((attempt + 1))
+          sleep "$ESP_DELAY_SECONDS"
+        done

@@ -18,10 +18,12 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
-    - uses: actions/checkout@v2
-    
+    - uses: actions/checkout@v4
+
     - name: Build doxygen documentation
       uses: mattnotmitt/doxygen-action@v1.9.5
       with:
