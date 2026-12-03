@@ -14,8 +14,8 @@ inputs:
     default: "espressif/idf"
     required: false
   extra_docker_args:
-    description: "Additional arguments to pass to the docker run command"
-    default: ""
+    description: "Additional arguments to pass to the docker run command. Defaults to explicit DNS servers, since the container's default bridge-network resolver intermittently fails to resolve external hosts (e.g. api.components.espressif.com) on GitHub-hosted runners."
+    default: "--dns 8.8.8.8 --dns 1.1.1.1"
     required: false
   target:
     description: "ESP32 variant to build for"
