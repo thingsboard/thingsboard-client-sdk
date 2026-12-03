@@ -51,7 +51,7 @@ jobs:
                 version: 3.1.1
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Compile examples
         uses: arduino/compile-sketches@v1
@@ -86,6 +86,9 @@ jobs:
     needs: build  # Wait for the build job to finish to get the data for the report
     if: github.event_name == 'pull_request' # Only run the job when the workflow is triggered by a pull request
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       # This step is needed to get the size data produced by the build jobs
       - name: Download sketches reports artifact
