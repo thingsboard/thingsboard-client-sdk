@@ -33,6 +33,7 @@ jobs:
         target: esp32
         path: 'examples/0014-espressif_esp32_send_data'
         extra_docker_args: "--dns 8.8.8.8 --dns 1.1.1.1 -e DEFAULT_COMPONENT_SERVICE_URL=https://components.espressif.com/api/"
+        command: 'pip install --quiet "idf-component-manager==1.5.3" && idf.py build'
     - name: Build process OTA over MQTT example on v4.4
       uses: ./.github/actions/esp-idf-build-retry
       with:
@@ -40,6 +41,7 @@ jobs:
         target: esp32
         path: 'examples/0015-espressif_esp32_process_OTA_MQTT'
         extra_docker_args: "--dns 8.8.8.8 --dns 1.1.1.1 -e DEFAULT_COMPONENT_SERVICE_URL=https://components.espressif.com/api/"
+        command: 'pip install --quiet "idf-component-manager==1.5.3" && idf.py build'
     - name: Build process RPC example on v4.4
       uses: ./.github/actions/esp-idf-build-retry
       with:
@@ -47,6 +49,7 @@ jobs:
         target: esp32
         path: 'examples/0016-espressif_esp32_rpc'
         extra_docker_args: "--dns 8.8.8.8 --dns 1.1.1.1 -e DEFAULT_COMPONENT_SERVICE_URL=https://components.espressif.com/api/"
+        command: 'pip install --quiet "idf-component-manager==1.5.3" && idf.py build'
     - name: Build process Shared Attribute example on v4.4
       uses: ./.github/actions/esp-idf-build-retry
       with:
@@ -54,6 +57,7 @@ jobs:
         target: esp32
         path: 'examples/0017-espressif_esp32_process_shared_attribute_update'
         extra_docker_args: "--dns 8.8.8.8 --dns 1.1.1.1 -e DEFAULT_COMPONENT_SERVICE_URL=https://components.espressif.com/api/"
+        command: 'pip install --quiet "idf-component-manager==1.5.3" && idf.py build'
     - name: Build process Provision example on v4.4
       uses: ./.github/actions/esp-idf-build-retry
       with:
@@ -61,3 +65,4 @@ jobs:
         target: esp32
         path: 'examples/0018-espressif_esp32_provision_device'
         extra_docker_args: "--dns 8.8.8.8 --dns 1.1.1.1 -e DEFAULT_COMPONENT_SERVICE_URL=https://components.espressif.com/api/"
+        command: 'pip install --quiet "idf-component-manager==1.5.3" && idf.py build'
