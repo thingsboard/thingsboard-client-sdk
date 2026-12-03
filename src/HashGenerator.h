@@ -7,6 +7,8 @@
 // Library includes.
 #if THINGSBOARD_USE_MBED_TLS
 #include <mbedtls/md.h>
+// Defines MBEDTLS_VERSION_MAJOR, which mbedtls/md.h no longer brings since version 4, where it comes from TF-PSA-Crypto
+#include <mbedtls/version.h>
 #else
 #include <Seeed_mbedtls.h>
 #endif // THINGSBOARD_USE_MBED_TLS
@@ -25,7 +27,7 @@
 class HashGenerator {
   public:
     /// @brief Constructor
-    HashGenerator(void) = default;
+    HashGenerator(void);
 
     /// @brief Destructor
     ~HashGenerator(void);
