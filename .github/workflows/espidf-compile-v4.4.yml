@@ -25,32 +25,52 @@ jobs:
       with:
         submodules: 'recursive'
     - name: Build send data example on v4.4
-      uses: espressif/esp-idf-ci-action@v1
+      uses: Wandalen/wretry.action@v3.8.0
       with:
-        esp_idf_version: v4.4
-        target: esp32
-        path: 'examples/0014-espressif_esp32_send_data'
+        action: espressif/esp-idf-ci-action@v1
+        attempt_limit: 3
+        attempt_delay: 15000
+        with: |
+          esp_idf_version: v4.4
+          target: esp32
+          path: 'examples/0014-espressif_esp32_send_data'
     - name: Build process OTA over MQTT example on v4.4
-      uses: espressif/esp-idf-ci-action@v1
+      uses: Wandalen/wretry.action@v3.8.0
       with:
-        esp_idf_version: v4.4
-        target: esp32
-        path: 'examples/0015-espressif_esp32_process_OTA_MQTT'
+        action: espressif/esp-idf-ci-action@v1
+        attempt_limit: 3
+        attempt_delay: 15000
+        with: |
+          esp_idf_version: v4.4
+          target: esp32
+          path: 'examples/0015-espressif_esp32_process_OTA_MQTT'
     - name: Build process RPC example on v4.4
-      uses: espressif/esp-idf-ci-action@v1
+      uses: Wandalen/wretry.action@v3.8.0
       with:
-        esp_idf_version: v4.4
-        target: esp32
-        path: 'examples/0016-espressif_esp32_rpc'
+        action: espressif/esp-idf-ci-action@v1
+        attempt_limit: 3
+        attempt_delay: 15000
+        with: |
+          esp_idf_version: v4.4
+          target: esp32
+          path: 'examples/0016-espressif_esp32_rpc'
     - name: Build process Shared Attribute example on v4.4
-      uses: espressif/esp-idf-ci-action@v1
+      uses: Wandalen/wretry.action@v3.8.0
       with:
-        esp_idf_version: v4.4
-        target: esp32
-        path: 'examples/0017-espressif_esp32_process_shared_attribute_update'
+        action: espressif/esp-idf-ci-action@v1
+        attempt_limit: 3
+        attempt_delay: 15000
+        with: |
+          esp_idf_version: v4.4
+          target: esp32
+          path: 'examples/0017-espressif_esp32_process_shared_attribute_update'
     - name: Build process Provision example on v4.4
-      uses: espressif/esp-idf-ci-action@v1
+      uses: Wandalen/wretry.action@v3.8.0
       with:
-        esp_idf_version: v4.4
-        target: esp32
-        path: 'examples/0018-espressif_esp32_provision_device'
+        action: espressif/esp-idf-ci-action@v1
+        attempt_limit: 3
+        attempt_delay: 15000
+        with: |
+          esp_idf_version: v4.4
+          target: esp32
+          path: 'examples/0018-espressif_esp32_provision_device'
