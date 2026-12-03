@@ -4,6 +4,10 @@
 // Library include.
 #include <stdio.h>
 
+HashGenerator::HashGenerator(void) {
+    mbedtls_md_init(&m_ctx);
+}
+
 HashGenerator::~HashGenerator(void) {
     free();
 }
@@ -39,15 +43,9 @@ bool HashGenerator::finish(char * hash_string) {
 }
 
 void HashGenerator::free() {
-    // MBEDTLS Version 3 is a major breaking changes were accessing the internal structures requires the MBEDTLS_PRIVATE macro
-#if MBEDTLS_VERSION_MAJOR < 3
-    if (m_ctx.hmac_ctx != nullptr && m_ctx.md_ctx != nullptr && m_ctx.md_info != nullptr) {
-#else
-    if (m_ctx.MBEDTLS_PRIVATE(hmac_ctx) != nullptr && m_ctx.MBEDTLS_PRIVATE(md_ctx) != nullptr && m_ctx.MBEDTLS_PRIVATE(md_info) != nullptr) {
-#endif
-        // Ensures to clean up the mbedtls memory after it has been used
-        mbedtls_md_free(&m_ctx);
-    }
+    // Safe on a context that was only initialized, and leaves it initialized again. Does not check the internal
+    // structures first, because their names are private and differ between mbedtls versions
+    mbedtls_md_free(&m_ctx);
 }
 
 size_t HashGenerator::mbedtls_type_to_size(mbedtls_md_type_t const & type) {
